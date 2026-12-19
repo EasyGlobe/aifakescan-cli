@@ -56,10 +56,16 @@ def write_inventory(modules, out):
         license_files = sorted(p for p in source.glob("*LICENSE*") if p.is_file())
         if not license_files:
             raise RuntimeError("runtime module license missing: " + module["Path"])
+        # go-keyring now embeds shellescape with its own MIT notice.
+        if module["Path"] == "github.com/zalando/go-keyring":
+            license_files.append(source / "internal" / "shellescape" / "LICENSE")
         for license_file in license_files:
+            relative = license_file.relative_to(source)
+            if not license_file.is_file():
+                raise RuntimeError(f"runtime module license missing: {module['Path']}/{relative}")
             if license_file.stat().st_size == 0:
-                raise RuntimeError("runtime module license is empty: " + module["Path"])
-            shutil.copyfile(license_file, licenses / (f"module-{index}-" + license_file.name))
+                raise RuntimeError(f"runtime module license is empty: {module['Path']}/{relative}")
+            shutil.copyfile(license_file, licenses / (f"module-{index}-" + "-".join(relative.parts)))
         entry = {
             "name": module["Path"], "SPDXID": f"SPDXRef-module-{index}",
             "downloadLocation": "NOASSERTION", "filesAnalyzed": False,

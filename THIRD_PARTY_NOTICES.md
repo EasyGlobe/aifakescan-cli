@@ -5,7 +5,7 @@ Dependencies are pinned in go.mod/go.sum and resolved using Go's checksum databa
 | Module | Use | License |
 |---|---|---|
 | github.com/zalando/go-keyring | OS credential-store adapter | MIT; portions Apache-2.0 |
-| al.essio.dev/pkg/shellescape | Safe macOS security-tool stdin escaping | MIT |
+| github.com/zalando/go-keyring/internal/shellescape (embedded from al.essio.dev/pkg/shellescape) | macOS security-tool stdin escaping | MIT |
 | github.com/danieljoos/wincred | Windows Credential Manager | MIT |
 | github.com/godbus/dbus/v5 | Linux Secret Service transport | BSD-2-Clause |
 | golang.org/x/sys | Platform system calls | BSD-3-Clause |
