@@ -27,7 +27,7 @@ tar -xzf aifakescan-v0.1.0-beta.2-darwin-arm64.tar.gz
 
 For strict commit verification, add `--source-digest` with the release commit recorded in the release notes. On Linux use `sha256sum`; on Windows use PowerShell `Get-FileHash -Algorithm SHA256` and extract the ZIP. Keep the included license texts. No installer downloads and executes an update script.
 
-Alternatively, build independently from this public repository using Go 1.25 or later (CI pins Go 1.27.2):
+Alternatively, build independently from this public repository using Go 1.26 or later (CI pins Go 1.27.2):
 
 ```sh
 go build -trimpath -o aifakescan ./cmd/aifakescan
